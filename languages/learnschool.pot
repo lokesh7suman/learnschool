@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-27T11:44:38+00:00\n"
+"POT-Creation-Date: 2026-12-05T07:23:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: learnschool\n"
@@ -29,7 +29,7 @@ msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "LearnSchool is a clean, playful, and accessible Full Site Editing (FSE) block theme designed for schools, early learning centers, academies, and educational institutions. Built with modern WordPress theme.json v3 standards, it features custom block templates, template parts, fluid typography, and responsive spacing tokens that let educators and administrators customize their entire site without writing code. To speed up site setup, the theme includes 33 modular section patterns alongside 6 full-page starter layouts for Home, About Us, Programs, Admissions, News, and Contact pages. It also provides custom block styles, 3 Global Style Variations—Coral Playground, Pastel Nursery, and Sunshine Playful—and privacy-first, self-hosted WOFF2 fonts with zero external CDN requests."
+msgid "LearnSchool is a clean, playful Full Site Editing (FSE) WordPress block theme crafted for preschools, kindergartens, Montessori programs, K-12 schools, academies, tutoring centers, and educational blogs. Built with modern theme.json v3 architecture, fluid typography, and responsive spacing tokens, it lets educators customize headers, footers, colors, and page layouts visually in the Site Editor without writing code. Includes 12 block templates, 5 template parts, 33 modular section patterns, 6 full-page starter layouts (Home, About Us, Programs, Admissions, News, and Contact), custom block styles, 4 inline doodle text highlight formats, 3 Global Style Variations (Coral Playground, Pastel Nursery, and Sunshine Playful), full RTL and translation support, and privacy-first self-hosted WOFF2 fonts with zero external CDN requests."
 msgstr ""
 
 #. Author of the theme

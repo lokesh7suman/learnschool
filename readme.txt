@@ -6,11 +6,21 @@ Requires PHP: 8.0
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: education, blog, full-site-editing, block-patterns, block-styles, style-variations, custom-logo, editor-style, translation-ready, sticky-post, one-column, two-columns, right-sidebar, threaded-comments
+Tags: education, blog, news, full-site-editing, block-patterns, block-styles, style-variations, template-editing, custom-colors, custom-logo, custom-menu, editor-style, featured-images, full-width-template, rtl-language-support, sticky-post, threaded-comments, translation-ready, grid-layout, one-column, two-columns, three-columns, four-columns, right-sidebar, wide-blocks
 
 == Description ==
 
-LearnSchool is a clean, playful, and accessible Full Site Editing (FSE) block theme designed for schools, early learning centers, academies, and educational institutions. Built with modern WordPress theme.json v3 standards, it features custom block templates, template parts, fluid typography, and responsive spacing tokens that let educators and administrators customize their entire site without writing code. To speed up site setup, the theme includes 33 modular section patterns alongside 6 full-page starter layouts for Home, About Us, Programs, Admissions, News, and Contact pages. It also provides custom block styles, 3 Global Style Variations—Coral Playground, Pastel Nursery, and Sunshine Playful—and privacy-first, self-hosted WOFF2 fonts with zero external CDN requests.
+LearnSchool is a clean, playful Full Site Editing (FSE) WordPress block theme designed for preschools, kindergartens, Montessori schools, early learning centers, primary academies, tutoring institutes, and school news or education blogs. Built on modern `theme.json` v3 architecture with fluid typography and a structured spacing scale, LearnSchool gives school staff and site builders complete visual control over templates, navigation menus, colors, and typography inside the WordPress Site Editor—with zero coding required.
+
+=== Key Features ===
+
+* **Full Site Editing & Custom Templates:** Includes 12 block templates (Front Page, Blog Home, Index, Single Post, Archive, Search, 404, Page, Page No Title, Full Width, Page with Sidebar, and Landing Page) and 5 template parts (Header, Footer, Sidebar, Post Meta, and Comments).
+* **33 Modular Section Patterns + 6 Full-Page Starter Layouts:** Launch quickly with full-page layouts for Home, About Us, Programs, Admissions, News, and Contact, alongside reusable hero banners, interactive program cards, teacher spotlight and carousel grids, admissions roadmaps, tuition pricing tables, FAQ accordions, campus galleries, testimonials, trust strips, event announcements, and multi-column headers and footers.
+* **Global Style Variations & Custom Colors:** Switch instantly between the default palette and 3 curated Global Style Variations—Coral Playground, Pastel Nursery, and Sunshine Playful—or customize any color and font token in Appearance > Editor > Styles.
+* **Custom Block Styles & Inline Doodle Highlights:** Style cards, buttons, quotes, FAQ details, badges, checkmark lists, and arched or pebble-framed images directly in the block inspector, plus highlight headings and phrases using 4 built-in RichText doodle formats (Brush Highlight, Wavy Underline, Loop Underline, and Courgette Script Accent).
+* **Multi-Column & Blog/News Layouts:** Supports one-, two-, three-, and four-column sections, wide and full-width blocks, featured images, sticky post badges, right-sidebar layouts, grid and list query loops, and threaded comments.
+* **Privacy-First & Performance-Focused:** Bundles self-hosted WOFF2 fonts (Quicksand and Courgette) and local SVG artwork with zero external font CDNs, zero tracking scripts, and modular per-block CSS loading.
+* **Translation & RTL Ready:** Fully internationalized under the `learnschool` text domain with a bundled `.pot` catalog, logical CSS spacing, and right-to-left (RTL) stylesheet support.
 
 == Installation ==
 
@@ -25,7 +35,16 @@ LearnSchool is a clean, playful, and accessible Full Site Editing (FSE) block th
 No. LearnSchool is a native Full Site Editing block theme built entirely with core WordPress blocks and requires no plugins. You can place any form or newsletter plugin block in the provided CTA or footer columns.
 
 = Can I customize the colors and typography? =
-Yes. You can switch palettes or adjust colors, typography, and spacing directly through Appearance > Editor > Styles (Global Styles).
+Yes. You can switch palettes or adjust colors, typography, and spacing directly through Appearance > Editor > Styles (Global Styles), choosing from the default palette or the 3 bundled style variations (Coral Playground, Pastel Nursery, and Sunshine Playful).
+
+= How do I create pages using the starter layouts? =
+Create a new page under Pages > Add New, select any of the 6 full-page LearnSchool layouts (Home, About Us, Programs, Admissions, News, or Contact) from the pattern inserter, and assign the Page (No Title) template in the Page sidebar so your hero heading serves as the single page H1.
+
+= Can I replace the default logo and customize the header and footer? =
+Yes. LearnSchool renders a fallback mascot emblem until you upload your own School Logo and Site Icon in WordPress. You can also switch between header and footer pattern variations or edit navigation links directly in Appearance > Editor.
+
+= Does LearnSchool support RTL languages and translations? =
+Yes. All theme strings are escaped and translation-ready under the `learnschool` text domain with `languages/learnschool.pot` included, and `style.css` includes dedicated right-to-left (RTL) styling.
 
 == Privacy ==
 
