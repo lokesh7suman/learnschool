@@ -32,7 +32,7 @@ LearnSchool is a clean, playful Full Site Editing (FSE) WordPress block theme de
 == Frequently Asked Questions ==
 
 = Does LearnSchool require any third-party plugins? =
-No. LearnSchool is a native Full Site Editing block theme built entirely with core WordPress blocks and requires no plugins. You can place any form or newsletter plugin block in the provided CTA or footer columns.
+No. LearnSchool is a native Full Site Editing block theme built entirely with core WordPress blocks. For student admissions, classes, staff, and daily attendance, we optionally recommend CodeClove School Management System from WordPress.org (installable from Appearance > LearnSchool). You can also place any form or newsletter plugin block in the provided CTA or footer columns.
 
 = Can I customize the colors and typography? =
 Yes. You can switch palettes or adjust colors, typography, and spacing directly through Appearance > Editor > Styles (Global Styles), choosing from the default palette or the 3 bundled style variations (Coral Playground, Pastel Nursery, and Sunshine Playful).
@@ -80,7 +80,7 @@ Both bundled font families are licensed under the SIL Open Font License, Version
 
 === Icons ===
 
-* Lucide Icons (inline SVG UI icons in `style.css`, `inc/block-filters.php`, and block patterns)
+* Lucide Icons (inline SVG UI icons in `style.css`, `inc/block-filters.php`, `inc/recommended-plugins.php`, and block patterns)
   Author: Lucide Contributors
   Source: https://lucide.dev
   License: ISC License (https://opensource.org/licenses/ISC)

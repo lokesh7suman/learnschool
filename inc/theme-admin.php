@@ -2,10 +2,10 @@
 /**
  * LearnSchool Onboarding & Setup Guide under Appearance.
  *
- * Provides a pure, read-only WordPress Full Site Editing onboarding guide
+ * Provides a clean WordPress Full Site Editing onboarding guide under Appearance
  * with direct links to the Site Editor, Global Styles, bundled starter page
- * layouts, and official theme support—without adding custom theme options,
- * database writes, or plugin promotions.
+ * layouts, official theme support, and optional WordPress.org companion plugin
+ * installation—without adding custom theme options or page/style mutations.
  *
  * @package LearnSchool
  * @since 1.0.0
@@ -118,6 +118,12 @@ if ( ! function_exists( 'learnschool_admin_assets' ) ) :
 			array(),
 			$version
 		);
+
+		add_thickbox();
+		wp_enqueue_script( 'plugin-install' );
+		if ( function_exists( 'learnschool_enqueue_plugin_actions_script' ) ) {
+			learnschool_enqueue_plugin_actions_script();
+		}
 	}
 endif;
 add_action( 'admin_enqueue_scripts', 'learnschool_admin_assets' );
@@ -431,6 +437,108 @@ if ( ! function_exists( 'learnschool_get_admin_setup_steps' ) ) :
 	}
 endif;
 
+if ( ! function_exists( 'learnschool_render_admin_companion_panel' ) ) :
+	/**
+	 * Renders the optional companion WordPress.org plugin panel in the side rail.
+	 *
+	 * @since 1.0.0
+	 * @return void
+	 */
+	function learnschool_render_admin_companion_panel(): void {
+		$recommended_plugins = function_exists( 'learnschool_get_recommended_plugins' )
+			? learnschool_get_recommended_plugins()
+			: array();
+
+		if ( empty( $recommended_plugins ) || ! function_exists( 'learnschool_get_recommended_plugin_action' ) ) {
+			return;
+		}
+		?>
+		<section class="learnschool-admin-panel" aria-labelledby="learnschool-companion-heading">
+			<div class="learnschool-admin-panel__header">
+				<div>
+					<h2 id="learnschool-companion-heading"><?php echo esc_html__( 'Recommended Companion Plugin', 'learnschool' ); ?></h2>
+					<p><?php echo esc_html__( 'Optional admissions, classes, and attendance features. LearnSchool works fully without it.', 'learnschool' ); ?></p>
+				</div>
+			</div>
+			<div class="learnschool-admin-plugin-list">
+				<?php
+				foreach ( $recommended_plugins as $learnschool_plugin ) :
+					if ( empty( $learnschool_plugin['slug'] ) || empty( $learnschool_plugin['file'] ) || empty( $learnschool_plugin['name'] ) ) {
+						continue;
+					}
+					$learnschool_action        = learnschool_get_recommended_plugin_action(
+						(string) $learnschool_plugin['slug'],
+						(string) $learnschool_plugin['file']
+					);
+					$learnschool_status_class  = 'learnschool-admin-status--' . sanitize_html_class( $learnschool_action['status'] );
+					$learnschool_details_class = $learnschool_action['is_thickbox']
+						? 'button button-secondary button-compact thickbox open-plugin-details-modal'
+						: 'button button-secondary button-compact';
+					?>
+				<div class="learnschool-admin-plugin-card" data-active-status="<?php echo esc_attr__( 'Active', 'learnschool' ); ?>">
+					<div class="learnschool-admin-plugin-card__top">
+						<div class="learnschool-admin-plugin-card__icon" aria-hidden="true">
+							<?php
+							if ( function_exists( 'learnschool_render_companion_plugin_icon' ) ) {
+								learnschool_render_companion_plugin_icon();
+							}
+							?>
+						</div>
+						<div class="learnschool-admin-plugin-card__body">
+							<div class="learnschool-admin-plugin-card__title">
+								<h3><?php echo esc_html( (string) $learnschool_plugin['name'] ); ?></h3>
+								<span class="learnschool-admin-status <?php echo esc_attr( $learnschool_status_class ); ?>">
+									<?php echo esc_html( $learnschool_action['status_label'] ); ?>
+								</span>
+							</div>
+							<?php if ( ! empty( $learnschool_plugin['description'] ) ) : ?>
+							<p><?php echo esc_html( (string) $learnschool_plugin['description'] ); ?></p>
+							<?php endif; ?>
+							<?php if ( ! empty( $learnschool_action['file_mods_blocked'] ) ) : ?>
+							<p class="learnschool-admin-plugin-card__note">
+								<?php echo esc_html__( 'Automatic plugin installation is disabled in this environment. Install manually or ask your site administrator.', 'learnschool' ); ?>
+							</p>
+							<?php endif; ?>
+							<p class="learnschool-plugin-error" role="alert" hidden></p>
+						</div>
+					</div>
+					<div class="learnschool-admin-plugin-card__actions">
+						<?php if ( '' !== $learnschool_action['primary_url'] ) : ?>
+						<a
+							class="button <?php echo 'active' === $learnschool_action['status'] ? 'button-secondary' : 'button-primary'; ?> button-compact learnschool-plugin-action"
+							href="<?php echo esc_url( $learnschool_action['primary_url'] ); ?>"
+							<?php if ( 'active' !== $learnschool_action['status'] ) : ?>
+							data-plugin-slug="<?php echo esc_attr( $learnschool_action['slug'] ); ?>"
+							data-plugin-basename="<?php echo esc_attr( $learnschool_action['basename'] ); ?>"
+							data-plugin-state="<?php echo esc_attr( $learnschool_action['status'] ); ?>"
+							data-loading-label="<?php echo esc_attr( $learnschool_action['loading_label'] ); ?>"
+							data-active-label="<?php echo esc_attr__( 'Manage Plugins', 'learnschool' ); ?>"
+							data-active-url="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>"
+							data-plugins-url="<?php echo esc_url( self_admin_url( 'plugins.php' ) ); ?>"
+							<?php endif; ?>
+						>
+							<?php echo esc_html( $learnschool_action['primary_label'] ); ?>
+						</a>
+						<?php endif; ?>
+						<a
+							class="<?php echo esc_attr( $learnschool_details_class ); ?>"
+							href="<?php echo esc_url( $learnschool_action['details_url'] ); ?>"
+							<?php if ( ! $learnschool_action['is_thickbox'] ) : ?>
+							target="_blank"
+							rel="noopener noreferrer"
+							<?php endif; ?>
+						>
+							<?php echo esc_html( $learnschool_action['details_label'] ); ?>
+						</a>
+					</div>
+				</div>
+				<?php endforeach; ?>
+			</div>
+		</section>
+		<?php
+	}
+endif;
+
 if ( ! function_exists( 'learnschool_render_admin_resources_panel' ) ) :
 	/**
 	 * Renders read-only Site Editor shortcuts for LearnSchool's bundled templates and patterns.
@@ -627,8 +735,13 @@ if ( ! function_exists( 'learnschool_render_welcome_page' ) ) :
 						</section>
 					</div>
 
-					<aside class="learnschool-admin-rail" aria-label="<?php echo esc_attr__( 'Included templates and patterns', 'learnschool' ); ?>">
-						<?php learnschool_render_admin_resources_panel(); ?>
+					<aside class="learnschool-admin-rail" aria-label="<?php echo esc_attr__( 'Companion plugin and theme resources', 'learnschool' ); ?>">
+						<?php
+						if ( function_exists( 'learnschool_render_admin_companion_panel' ) ) {
+							learnschool_render_admin_companion_panel();
+						}
+						learnschool_render_admin_resources_panel();
+						?>
 					</aside>
 				</div>
 			</div>

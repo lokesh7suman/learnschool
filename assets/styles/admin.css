@@ -366,6 +366,118 @@
 	line-height: 1.2;
 }
 
+/* ── Side Rail: Companion Plugin ────────────────────────────────────── */
+
+.learnschool-admin-plugin-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.learnschool-admin-plugin-card {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px 20px 20px;
+}
+
+.learnschool-admin-plugin-card + .learnschool-admin-plugin-card {
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.learnschool-admin-plugin-card__top {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+}
+
+.learnschool-admin-plugin-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 6px;
+	background: rgba(var(--wp-admin-theme-color--rgb, 56, 88, 233), 0.08);
+	color: var(--wp-admin-theme-color, #3858e9);
+	flex-shrink: 0;
+}
+
+.learnschool-admin-plugin-card__body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.learnschool-admin-plugin-card__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 8px;
+	margin-bottom: 6px;
+}
+
+.learnschool-admin-plugin-card__title h3 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.35;
+	color: #1e1e1e;
+}
+
+.learnschool-admin-plugin-card__body p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #50575e;
+}
+
+.learnschool-admin-plugin-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.learnschool-admin-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 9999px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.learnschool-admin-status--not-installed {
+	background: rgba(var(--wp-admin-theme-color--rgb, 56, 88, 233), 0.08);
+	color: var(--wp-admin-theme-color, #3858e9);
+}
+
+.learnschool-admin-status--inactive {
+	background: #fef8ee;
+	color: #996800;
+}
+
+.learnschool-admin-status--active {
+	background: #eff9f1;
+	color: #007017;
+}
+
+.learnschool-admin-plugin-card__note {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+	color: #50575e;
+}
+
+.learnschool-plugin-error {
+	margin: 8px 0 0;
+	font-size: 12.5px;
+	color: #b32d2e;
+}
+
+.learnschool-plugin-action.is-busy {
+	pointer-events: none;
+	opacity: 0.78;
+}
+
 /* ── Side Rail: Support & Theme Resource Links ──────────────────────── */
 
 .learnschool-admin-links {
@@ -474,5 +586,16 @@
 
 	.learnschool-admin-step-item__actions {
 		gap: 10px 16px;
+	}
+
+	.learnschool-admin-plugin-card__actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.learnschool-admin-plugin-card__actions .button {
+		text-align: center;
+		width: 100%;
+		margin-bottom: 0;
 	}
 }
