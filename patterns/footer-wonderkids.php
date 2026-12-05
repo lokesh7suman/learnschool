@@ -102,7 +102,7 @@ if ( '' === $learnschool_privacy_url ) {
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="<?php echo esc_url( 'tel:5550192834' ); ?>"><?php echo esc_html__( 'Call (555) 019-2834', 'learnschool' ); ?></a></li>
+<li><a href="<?php echo esc_url( 'tel:9999999999' ); ?>"><?php echo esc_html__( 'Call (999) 999-9999', 'learnschool' ); ?></a></li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

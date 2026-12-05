@@ -26,7 +26,7 @@ $learnschool_news_url = function_exists( 'learnschool_get_news_url' ) ? learnsch
 <div class="wp-block-group alignfull learnschool-utility-bar has-contrast-subtle-color has-base-subtle-background-color has-text-color has-background" style="border-bottom-color:var(--wp--preset--color--border-default);border-bottom-width:1px;padding-top:var(--wp--preset--spacing--step-1);padding-right:var(--wp--preset--spacing--step-4);padding-bottom:var(--wp--preset--spacing--step-1);padding-left:var(--wp--preset--spacing--step-4)"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"layout":{"type":"flex","flexWrap":"wrap","verticalAlignment":"center"},"style":{"spacing":{"blockGap":"var:preset|spacing|step-3"}}} -->
 <div class="wp-block-group"><!-- wp:paragraph {"fontSize":"small"} -->
-<p class="has-small-font-size"><a href="<?php echo esc_url( 'tel:5550192834' ); ?>" style="white-space:nowrap"><?php echo esc_html__( 'Call: (555) 019-2834', 'learnschool' ); ?></a></p>
+<p class="has-small-font-size"><a href="<?php echo esc_url( 'tel:9999999999' ); ?>" style="white-space:nowrap"><?php echo esc_html__( 'Call: (999) 999-9999', 'learnschool' ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"fontSize":"small"} -->

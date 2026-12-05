@@ -102,7 +102,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontWeight":"700"}},"fontSize":"small","textColor":"secondary"} -->
-<p class="has-secondary-color has-text-color has-small-font-size" style="font-weight:700"><a href="<?php echo esc_url( 'tel:5551234567' ); ?>" style="text-decoration:none;color:inherit"><?php echo esc_html__( '(555) 123-4567', 'learnschool' ); ?></a></p>
+<p class="has-secondary-color has-text-color has-small-font-size" style="font-weight:700"><a href="<?php echo esc_url( 'tel:9999999999' ); ?>" style="text-decoration:none;color:inherit"><?php echo esc_html__( '(999) 999-9999', 'learnschool' ); ?></a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:social-links {"iconColor":"base","iconBackgroundColor":"primary","size":"has-normal-icon-size","className":"is-style-default","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|step-2","left":"var:preset|spacing|step-2"},"margin":{"top":"var:preset|spacing|step-3"}}}} -->
